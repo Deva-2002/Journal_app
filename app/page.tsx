@@ -1,19 +1,19 @@
 "use client";
 
-import { useSession } from "next-auth/react";
+// import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
 
   const router = useRouter();
-  const session = useSession();
+  // const session = useSession();
 
   function Get_Started() {
-    if (!session.data?.user) {
+    // if (!session.data?.user) {
       router.push('/signup');
-    }else {
-      router.push('/dashboard');
-    }
+    // }else {
+      // router.push('/dashboard');
+    // }
   }
 
   return (
