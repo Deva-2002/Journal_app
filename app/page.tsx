@@ -1,102 +1,78 @@
-import Image from "next/image";
+"use client";
+
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const router = useRouter();
+  const session = useSession();
+
+  function Get_Started() {
+    if (!session.data?.user) {
+      router.push('/signup');
+    }else {
+      router.push('/dashboard');
+    }
+  }
+
+  return (
+
+    <div className="min-h-screen bg-gradient-to-br from-rose-100 via-pink-50 to-violet-100 flex flex-col">
+      {/* Navbar */}
+      <header className="flex items-center justify-between px-8 py-4">
+        <h1 className="text-2xl font-bold text-violet-600">FlowJournal ✨</h1>
+        <nav className="space-x-6">
+          <a href="#features" className="text-gray-600 hover:text-violet-600">Features</a>
+          <a href="#pricing" className="text-gray-600 hover:text-violet-600">Pricing</a>
+          <a href="#about" className="text-gray-600 hover:text-violet-600">About</a>
+        </nav>
+        <button onClick={() => {
+          Get_Started()
+        }} className="px-4 py-2 rounded-xl bg-violet-600 text-white shadow-md hover:bg-violet-700">
+          Get Started
+        </button>
+      </header>
+
+      {/* Hero Section */}
+      <main className="flex flex-col items-center text-center mt-20 px-6">
+        <h2 className="text-5xl font-extrabold text-gray-800 leading-tight max-w-3xl">
+          Journal Your Thoughts,
+          <span className="text-violet-600"> Find Your Clarity</span>
+        </h2>
+        <p className="mt-6 text-lg text-gray-600 max-w-xl">
+          FlowJournal helps you capture daily reflections and automatically generates AI-powered summaries and insights.
+          Turn your thoughts into growth ✨
+        </p>
+        <div className="mt-8 flex gap-4">
+          <button onClick={()=>Get_Started()} className="px-6 py-3 rounded-xl bg-violet-600 text-white text-lg shadow-lg hover:bg-violet-700">
+            Start Journaling
+          </button>
+          <button className="px-6 py-3 rounded-xl border border-violet-600 text-violet-600 text-lg hover:bg-violet-50">
+            Learn More
+          </button>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Features */}
+      <section id="features" className="mt-32 grid md:grid-cols-3 gap-10 px-10">
+        <div className="p-6 rounded-2xl bg-white shadow-lg">
+          <h3 className="text-xl font-bold text-violet-600">✨ Daily Journal</h3>
+          <p className="mt-2 text-gray-600">Write your thoughts in a calming, distraction-free space.</p>
+        </div>
+        <div className="p-6 rounded-2xl bg-white shadow-lg">
+          <h3 className="text-xl font-bold text-violet-600">🤖 AI Summaries</h3>
+          <p className="mt-2 text-gray-600">Get key insights and summaries from your journal entries.</p>
+        </div>
+        <div className="p-6 rounded-2xl bg-white shadow-lg">
+          <h3 className="text-xl font-bold text-violet-600">📊 Mood Tracking</h3>
+          <p className="mt-2 text-gray-600">Track patterns in your emotions and personal growth.</p>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="mt-auto py-8 text-center text-gray-500">
+        © {new Date().getFullYear()} FlowJournal. Built with ❤️ for self-growth.
       </footer>
     </div>
   );
